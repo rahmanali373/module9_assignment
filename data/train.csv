@@ -1,0 +1,61 @@
+text,label
+I was charged twice this month,billing
+Please refund my last payment,billing
+My invoice amount is wrong,billing
+How do I update my credit card,billing
+The subscription fee increased without notice,billing
+I need a receipt for my payment,billing
+Money was deducted but plan not activated,billing
+Cancel billing and return my money,billing
+Why is there an extra charge on my bill,billing
+My card was declined during payment,billing
+Send me last month's invoice,billing
+I want a discount on the annual price,billing
+Payment failed but amount left my bank,billing
+Tax on the invoice looks incorrect,billing
+Stop auto renewal charges,billing
+The app crashes when I open it,technical
+I get error 500 on the dashboard,technical
+The website is very slow today,technical
+Upload button does not work,technical
+The page stays blank after loading,technical
+Sync is failing on my phone,technical
+Notifications are not arriving,technical
+The export file is corrupted,technical
+Video will not play in the browser,technical
+The API returns a timeout,technical
+App freezes after the latest update,technical
+Search shows no results due to a bug,technical
+I cannot connect to the server,technical
+The screen goes black when saving,technical
+Installation stops with an error,technical
+I forgot my password,account
+I cannot log in to my account,account
+Please change my email address,account
+How do I delete my account,account
+My account has been locked,account
+Reset link never arrived for my password,account
+I want to update my username,account
+Enable two factor authentication for me,account
+Someone else signed in to my profile,account
+Change the phone number on my profile,account
+I need to verify my identity,account
+How can I add a team member to my account,account
+Sign up says my email already exists,account
+Merge my two accounts,account
+The OTP code for login is not coming,account
+What are your office hours,general
+Do you have a student program,general
+"I love your service, thank you",general
+Where is your company located,general
+Can I speak to a manager,general
+Do you offer training sessions,general
+Is there a user guide available,general
+When is the next product launch,general
+Are you hiring interns,general
+How can I contact sales,general
+Do you support the Urdu language,general
+I have a suggestion for you,general
+Tell me about your company,general
+Do you attend local events,general
+Great work by your team,general

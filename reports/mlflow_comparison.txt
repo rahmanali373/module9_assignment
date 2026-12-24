@@ -1,0 +1,4 @@
+params.version   params.type  metrics.accuracy  metrics.macro_f1  metrics.p95_ms tags.gate
+         1.0.0 keyword_rules            0.7083            0.7185           0.004   blocked
+         1.1.0  tfidf_logreg            0.9583            0.9580           0.995    passed
+         2.0.0   faulty_rule            0.2500            0.1000           0.000   blocked

@@ -1,0 +1,19 @@
+{
+  "version": "1.1.0",
+  "cases": 24,
+  "accuracy": 0.9583,
+  "macro_f1": 0.958,
+  "p95_ms": 0.995,
+  "code_commit": "unknown",
+  "train_data_hash": "841aa452ffa5",
+  "golden_data_hash": "8e51ed534feb",
+  "failures": [
+    {
+      "id": "G01",
+      "expected": "billing",
+      "got": "account"
+    }
+  ],
+  "report": "              precision    recall  f1-score   support\n\n     account       0.86      1.00      0.92         6\n     billing       1.00      0.83      0.91         6\n     general       1.00      1.00      1.00         6\n   technical       1.00      1.00      1.00         6\n\n    accuracy                           0.96        24\n   macro avg       0.96      0.96      0.96        24\nweighted avg       0.96      0.96      0.96        24\n",
+  "passed": true
+}

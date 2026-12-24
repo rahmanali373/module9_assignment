@@ -1,0 +1,104 @@
+{
+  "version": "2.0.0",
+  "cases": 24,
+  "accuracy": 0.25,
+  "macro_f1": 0.1,
+  "p95_ms": 0.0,
+  "code_commit": "unknown",
+  "train_data_hash": "841aa452ffa5",
+  "golden_data_hash": "8e51ed534feb",
+  "failures": [
+    {
+      "id": "G07",
+      "expected": "technical",
+      "got": "billing"
+    },
+    {
+      "id": "G08",
+      "expected": "technical",
+      "got": "billing"
+    },
+    {
+      "id": "G09",
+      "expected": "technical",
+      "got": "billing"
+    },
+    {
+      "id": "G10",
+      "expected": "technical",
+      "got": "billing"
+    },
+    {
+      "id": "G11",
+      "expected": "technical",
+      "got": "billing"
+    },
+    {
+      "id": "G12",
+      "expected": "technical",
+      "got": "billing"
+    },
+    {
+      "id": "G13",
+      "expected": "account",
+      "got": "billing"
+    },
+    {
+      "id": "G14",
+      "expected": "account",
+      "got": "billing"
+    },
+    {
+      "id": "G15",
+      "expected": "account",
+      "got": "billing"
+    },
+    {
+      "id": "G16",
+      "expected": "account",
+      "got": "billing"
+    },
+    {
+      "id": "G17",
+      "expected": "account",
+      "got": "billing"
+    },
+    {
+      "id": "G18",
+      "expected": "account",
+      "got": "billing"
+    },
+    {
+      "id": "G19",
+      "expected": "general",
+      "got": "billing"
+    },
+    {
+      "id": "G20",
+      "expected": "general",
+      "got": "billing"
+    },
+    {
+      "id": "G21",
+      "expected": "general",
+      "got": "billing"
+    },
+    {
+      "id": "G22",
+      "expected": "general",
+      "got": "billing"
+    },
+    {
+      "id": "G23",
+      "expected": "general",
+      "got": "billing"
+    },
+    {
+      "id": "G24",
+      "expected": "general",
+      "got": "billing"
+    }
+  ],
+  "report": "              precision    recall  f1-score   support\n\n     account       0.00      0.00      0.00         6\n     billing       0.25      1.00      0.40         6\n     general       0.00      0.00      0.00         6\n   technical       0.00      0.00      0.00         6\n\n    accuracy                           0.25        24\n   macro avg       0.06      0.25      0.10        24\nweighted avg       0.06      0.25      0.10        24\n",
+  "passed": false
+}

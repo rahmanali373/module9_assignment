@@ -1,0 +1,109 @@
+$ python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/p
+configfile: pytest.ini
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collecting ... collected 10 items
+
+tests/test_app.py::test_health PASSED                                    [ 10%]
+tests/test_app.py::test_valid_request PASSED                             [ 20%]
+tests/test_app.py::test_invalid_request[body0] PASSED                    [ 30%]
+tests/test_app.py::test_invalid_request[body1] PASSED                    [ 40%]
+tests/test_app.py::test_invalid_request[body2] PASSED                    [ 50%]
+tests/test_app.py::test_invalid_request[body3] PASSED                    [ 60%]
+tests/test_app.py::test_invalid_request[body4] PASSED                    [ 70%]
+tests/test_app.py::test_unknown_version PASSED                           [ 80%]
+tests/test_app.py::test_gate_passes_good_candidate PASSED                [ 90%]
+tests/test_app.py::test_gate_blocks_bad_candidate PASSED                 [100%]
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 10 passed, 1 warning in 1.68s =========================
+[exit code 0]
+
+$ python -m scripts.evaluate 1.0.0
+v1.0.0: accuracy=0.7083 macro_f1=0.7185 p95=0.004ms -> BLOCKED
+[exit code 1]
+
+$ python -m scripts.evaluate 1.1.0
+v1.1.0: accuracy=0.9583 macro_f1=0.958 p95=0.995ms -> PASS
+[exit code 0]
+
+$ python -m scripts.evaluate 2.0.0
+v2.0.0: accuracy=0.25 macro_f1=0.1 p95=0.0ms -> BLOCKED
+[exit code 1]
+
+$ python -m scripts.compare_runs
+params.version   params.type  metrics.accuracy  metrics.macro_f1  metrics.p95_ms tags.gate
+         1.0.0 keyword_rules            0.7083            0.7185           0.004   blocked
+         1.1.0  tfidf_logreg            0.9583            0.9580           0.995    passed
+         2.0.0   faulty_rule            0.2500            0.1000           0.000   blocked
+[exit code 0]
+
+$ python -m scripts.release deploy 1.1.0
+DEPLOYED 1.1.0
+[exit code 0]
+
+$ python -m scripts.release check
+  'Please refund my payment': expected=billing got=billing
+  'The app crashes with an error': expected=technical got=technical
+  'I forgot my account password': expected=account got=account
+  'What are your office hours': expected=general got=general
+RECOVERY CHECK: PASS
+[exit code 0]
+
+$ python -m scripts.release deploy 2.0.0
+DEPLOY BLOCKED: 2.0.0 failed the release gate
+[exit code 1]
+
+$ python -m scripts.release deploy 2.0.0 --force
+DEPLOYED 2.0.0 (gate bypassed: rollback drill)
+[exit code 0]
+
+$ python -m scripts.release check
+  'Please refund my payment': expected=billing got=billing
+  'The app crashes with an error': expected=technical got=billing
+  'I forgot my account password': expected=account got=billing
+  'What are your office hours': expected=general got=billing
+RECOVERY CHECK: FAIL
+[exit code 1]
+
+$ python -m scripts.release rollback
+ROLLED BACK 2.0.0 -> 1.1.0
+[exit code 0]
+
+$ python -m scripts.release check
+  'Please refund my payment': expected=billing got=billing
+  'The app crashes with an error': expected=technical got=technical
+  'I forgot my account password': expected=account got=account
+  'What are your office hours': expected=general got=general
+RECOVERY CHECK: PASS
+[exit code 0]
+
+$ python -m scripts.monitor
+{
+  "requests": 45,
+  "error_rate": 0.1111,
+  "p95_latency_ms": 2.97,
+  "drift_normal_batch": {
+    "unknown_word_rate": 0.186,
+    "length_change": 0.102,
+    "drift_detected": false
+  },
+  "drift_shifted_batch": {
+    "unknown_word_rate": 0.942,
+    "length_change": 1.136,
+    "drift_detected": true
+  },
+  "alerts": [
+    "ALERT high error rate: 11.1% > 5%",
+    "ALERT input drift: unknown words 94%"
+  ]
+}
+[exit code 0]

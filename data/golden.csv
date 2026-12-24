@@ -1,0 +1,25 @@
+id,text,label
+G01,I was billed two times for one order,billing
+G02,Kindly refund the payment I made yesterday,billing
+G03,The invoice shows the wrong total,billing
+G04,My credit card payment was declined,billing
+G05,There is an unknown charge on my statement,billing
+G06,Please email me a payment receipt,billing
+G07,The app keeps crashing on startup,technical
+G08,Dashboard shows error 404,technical
+G09,Your website is loading very slowly,technical
+G10,The upload feature is not working,technical
+G11,I get a timeout from the API,technical
+G12,Screen freezes after the update,technical
+G13,I forgot the password for my account,account
+G14,"My login is not working, account locked",account
+G15,How can I change my email on my profile,account
+G16,Please delete my account permanently,account
+G17,The OTP for sign in never arrives,account
+G18,I want to reset my username,account
+G19,What time does your office open,general
+G20,Are there any internships or are you hiring,general
+G21,Thank you for the great service,general
+G22,Is there a guide for new users,general
+G23,Can I talk to your sales team,general
+G24,Do you offer training for students,general

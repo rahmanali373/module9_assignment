@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+      - run: pip install -r requirements.txt
+      - run: pytest -v
+      - run: python -m scripts.evaluate 1.1.0 --no-mlflow
