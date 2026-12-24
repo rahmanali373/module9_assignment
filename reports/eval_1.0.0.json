@@ -4,7 +4,7 @@
   "accuracy": 0.7083,
   "macro_f1": 0.7185,
   "p95_ms": 0.004,
-  "code_commit": "unknown",
+  "code_commit": "890d960",
   "train_data_hash": "841aa452ffa5",
   "golden_data_hash": "8e51ed534feb",
   "failures": [

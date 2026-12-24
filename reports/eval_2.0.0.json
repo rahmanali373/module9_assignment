@@ -3,8 +3,8 @@
   "cases": 24,
   "accuracy": 0.25,
   "macro_f1": 0.1,
-  "p95_ms": 0.0,
-  "code_commit": "unknown",
+  "p95_ms": 0.001,
+  "code_commit": "890d960",
   "train_data_hash": "841aa452ffa5",
   "golden_data_hash": "8e51ed534feb",
   "failures": [

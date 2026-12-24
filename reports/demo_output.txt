@@ -1,10 +1,10 @@
 $ python -m pytest -v
-============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Abdur Rahman\Desktop\module9_assignment\.venv\Scripts\python.exe
 cachedir: .pytest_cache
-rootdir: /home/claude/p
+rootdir: C:\Users\Abdur Rahman\Desktop\module9_assignment
 configfile: pytest.ini
-plugins: platformdirs-4.13.0, anyio-4.16.0
+plugins: anyio-4.16.0
 collecting ... collected 10 items
 
 tests/test_app.py::test_health PASSED                                    [ 10%]
@@ -18,13 +18,13 @@ tests/test_app.py::test_unknown_version PASSED                           [ 80%]
 tests/test_app.py::test_gate_passes_good_candidate PASSED                [ 90%]
 tests/test_app.py::test_gate_blocks_bad_candidate PASSED                 [100%]
 
-=============================== warnings summary ===============================
-../../../usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1
-  /usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Abdur Rahman\Desktop\module9_assignment\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 10 passed, 1 warning in 1.68s =========================
+======================= 10 passed, 1 warning in 12.10s ========================
 [exit code 0]
 
 $ python -m scripts.evaluate 1.0.0
@@ -32,18 +32,21 @@ v1.0.0: accuracy=0.7083 macro_f1=0.7185 p95=0.004ms -> BLOCKED
 [exit code 1]
 
 $ python -m scripts.evaluate 1.1.0
-v1.1.0: accuracy=0.9583 macro_f1=0.958 p95=0.995ms -> PASS
+v1.1.0: accuracy=0.9583 macro_f1=0.958 p95=1.02ms -> PASS
 [exit code 0]
 
 $ python -m scripts.evaluate 2.0.0
-v2.0.0: accuracy=0.25 macro_f1=0.1 p95=0.0ms -> BLOCKED
+v2.0.0: accuracy=0.25 macro_f1=0.1 p95=0.001ms -> BLOCKED
 [exit code 1]
 
 $ python -m scripts.compare_runs
 params.version   params.type  metrics.accuracy  metrics.macro_f1  metrics.p95_ms tags.gate
          1.0.0 keyword_rules            0.7083            0.7185           0.004   blocked
-         1.1.0  tfidf_logreg            0.9583            0.9580           0.995    passed
-         2.0.0   faulty_rule            0.2500            0.1000           0.000   blocked
+         1.0.0 keyword_rules            0.7083            0.7185           0.004   blocked
+         1.1.0  tfidf_logreg            0.9583            0.9580           1.020    passed
+         1.1.0  tfidf_logreg            0.9583            0.9580           0.897    passed
+         2.0.0   faulty_rule            0.2500            0.1000           0.001   blocked
+         2.0.0   faulty_rule            0.2500            0.1000           0.001   blocked
 [exit code 0]
 
 $ python -m scripts.release deploy 1.1.0
@@ -90,7 +93,7 @@ $ python -m scripts.monitor
 {
   "requests": 45,
   "error_rate": 0.1111,
-  "p95_latency_ms": 2.97,
+  "p95_latency_ms": 4.422,
   "drift_normal_batch": {
     "unknown_word_rate": 0.186,
     "length_change": 0.102,

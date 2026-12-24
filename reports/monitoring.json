@@ -1,7 +1,7 @@
 {
   "requests": 45,
   "error_rate": 0.1111,
-  "p95_latency_ms": 2.97,
+  "p95_latency_ms": 4.422,
   "drift_normal_batch": {
     "unknown_word_rate": 0.186,
     "length_change": 0.102,
